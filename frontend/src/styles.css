@@ -600,8 +600,7 @@ body {
 
 .footerbar {
   min-height: 42px;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+  background: #0c3b73;
   padding: 10px 20px;
   display: flex;
   flex-wrap: wrap;
@@ -609,7 +608,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   font-size: 0.78rem;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .footer-note {
@@ -626,19 +625,19 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--navy);
+  color: #ffffff;
   font-weight: 600;
   text-decoration: none;
-  padding: 4px 10px;
-  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  background: var(--surface-subtle);
+  background: rgba(255, 255, 255, 0.12);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .footer-github-link:hover {
-  background: var(--blue-soft);
-  border-color: var(--blue);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 @media (max-width: 900px) {
