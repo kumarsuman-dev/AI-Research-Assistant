@@ -112,15 +112,21 @@ export function App() {
           <span>AI Research &amp; Task Assistant</span>
         </div>
         <div className="topbar-actions">
-          {!sidebarOpen && (
-            <button
-              type="button"
-              className="topbar-toggle"
-              onClick={() => setSidebarOpen(true)}
-            >
-              <PanelLeftOpen size={14} /> Show Sidebar
-            </button>
-          )}
+          <button
+            type="button"
+            className="topbar-toggle"
+            onClick={() => setSidebarOpen((prev) => !prev)}
+          >
+            {sidebarOpen ? (
+              <>
+                <PanelLeftClose size={14} /> Hide Sidebar
+              </>
+            ) : (
+              <>
+                <PanelLeftOpen size={14} /> Show Sidebar
+              </>
+            )}
+          </button>
         </div>
       </header>
 
