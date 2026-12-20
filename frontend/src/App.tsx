@@ -12,7 +12,7 @@ export function App() {
   const [requireHitl, setRequireHitl] = useState(false);
   const [attachedDoc, setAttachedDoc] = useState<string | null>(null);
   const [feedback, setFeedback] = useState('');
-  const [activeSection, setActiveSection] = useState<NavSection>('findings');
+  const [activeSection, setActiveSection] = useState<NavSection>('analysis');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,7 +40,7 @@ export function App() {
       });
       setSelectedTask(created);
       setTasks((prev) => [created, ...prev.filter((t) => t.task_id !== created.task_id)]);
-      setActiveSection(created.status === 'awaiting_approval' ? 'overview' : 'findings');
+      setActiveSection(created.status === 'awaiting_approval' ? 'overview' : 'analysis');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Request failed');
     } finally {
@@ -68,7 +68,7 @@ export function App() {
       setSelectedTask(updated);
       setTasks((prev) => prev.map((t) => (t.task_id === updated.task_id ? updated : t)));
       setFeedback('');
-      setActiveSection('findings');
+      setActiveSection('analysis');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Approval action failed');
     } finally {
@@ -77,10 +77,10 @@ export function App() {
   }
 
   const navItems: { key: NavSection; label: string }[] = [
-    { key: 'sources', label: 'Sources' },
     { key: 'analysis', label: 'Analysis' },
     { key: 'findings', label: 'Key findings' },
     { key: 'references', label: 'References' },
+    { key: 'sources', label: 'Sources' },
   ];
 
   const keyFindings = selectedTask?.report?.key_findings ?? [];
