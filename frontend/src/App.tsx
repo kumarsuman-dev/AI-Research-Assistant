@@ -530,13 +530,21 @@ export function App() {
         <div className="footer-links">
           <span>© {new Date().getFullYear()} Suman Kumar</span>
           <a
-            href="https://github.com/kumarsuman-dev/AI-Research-Assistant"
+            href="https://github.com/kumarsuman-dev"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-github-link"
           >
             <Github size={14} />
             <span>github.com/kumarsuman-dev</span>
+          </a>
+          <a
+            href="https://github.com/kumarsuman-dev/AI-Research-Assistant"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-github-link"
+          >
+            <span>Source Code</span>
           </a>
         </div>
       </footer>
