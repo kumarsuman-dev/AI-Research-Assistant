@@ -1,0 +1,14 @@
+fastapi>=0.115.0
+pydantic>=2.10.0
+pydantic-settings>=2.6.0
+langgraph>=0.2.60
+langchain-core>=0.3.28
+langchain-openai>=0.2.14
+langchain-google-genai>=2.0.7
+sqlalchemy>=2.0.36
+psycopg[binary]>=3.2.3
+httpx>=0.28.0
+duckduckgo-search>=7.1.0
+pypdf>=5.1.0
+python-multipart>=0.0.19
+structlog>=24.4.0

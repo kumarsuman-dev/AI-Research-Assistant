@@ -8,6 +8,7 @@ from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
 from app.agent.graph import get_agent_graph
+from app.agent.nodes import final_response_node
 from app.config import get_settings
 from app.db.database import get_db
 from app.db.models import ConversationMessage, TaskRecord
@@ -182,10 +183,48 @@ def approve_or_reject_task(task_id: str, payload: ApprovalRequest, db: Session =
     config = {"configurable": {"thread_id": task_id}}
 
     try:
-        result = graph.invoke(
-            Command(resume={"approved": payload.approved, "feedback": payload.feedback}),
-            config=config,
-        )
+        snapshot = graph.get_state(config)
+        has_interrupt = bool(getattr(snapshot, "tasks", None))
+
+        if has_interrupt:
+            result = graph.invoke(
+                Command(resume={"approved": payload.approved, "feedback": payload.feedback}),
+                config=config,
+            )
+        else:
+            # Serverless cold-start fallback: reconstruct interrupted state from DB
+            findings = [
+                f"[Step {tc.get('step_id')} - {tc.get('tool_name')}]\n{tc.get('output')}"
+                for tc in (record.tool_calls_json or [])
+                if tc.get("success") and tc.get("output")
+            ]
+            new_status = "approved" if payload.approved else "rejected"
+            trace = list(record.execution_trace_json or [])
+            trace.append(
+                ExecutionTraceEvent(
+                    node="human_review",
+                    status="completed",
+                    message=f"Human reviewer {new_status} the task.",
+                    metadata={"feedback": payload.feedback, "serverless_resume": True},
+                ).model_dump()
+            )
+            reconstructed_state = {
+                "task_id": record.id,
+                "conversation_id": record.conversation_id,
+                "raw_query": record.query,
+                "validated_query": record.query,
+                "plan": record.plan_json,
+                "tool_calls": record.tool_calls_json or [],
+                "collected_findings": findings,
+                "evaluation": record.evaluation_json,
+                "execution_trace": trace,
+                "human_approval_required": True,
+                "human_approval_status": new_status,
+                "human_feedback": payload.feedback,
+            }
+            final_update = final_response_node(reconstructed_state)
+            result = {**reconstructed_state, **final_update}
+
         record.human_feedback = payload.feedback
         _sync_record_from_state(record, result, is_interrupted=False)
 

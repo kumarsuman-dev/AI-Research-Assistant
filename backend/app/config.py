@@ -1,8 +1,17 @@
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _normalize_database_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+psycopg://", 1)
+    if url.startswith("postgresql://") and "+psycopg" not in url:
+        return url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return url
 
 
 class Settings(BaseSettings):
@@ -46,5 +55,18 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     settings = Settings()
+
+    # Support Vercel Postgres / Neon env var fallback and writable /tmp paths on Vercel
+    postgres_env = os.environ.get("POSTGRES_URL") or os.environ.get("POSTGRES_PRISMA_URL")
+    if settings.database_url == "sqlite:///./assistant.db" and postgres_env:
+        settings.database_url = postgres_env
+
+    if os.environ.get("VERCEL"):
+        if settings.database_url == "sqlite:///./assistant.db":
+            settings.database_url = "sqlite:////tmp/assistant.db"
+        if settings.upload_dir == Path("./uploads"):
+            settings.upload_dir = Path("/tmp/uploads")
+
+    settings.database_url = _normalize_database_url(settings.database_url)
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
     return settings
