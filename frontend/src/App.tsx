@@ -126,23 +126,9 @@ export function App() {
 
       <div className="workspace-wrap">
         {sidebarOpen && (
-          <div className="mobile-backdrop" onClick={() => setSidebarOpen(false)} />
-        )}
-        <aside className={`sidebar ${sidebarOpen ? '' : 'collapsed'}`}>
-          {!sidebarOpen ? (
-            <div className="sidebar-collapsed-top">
-              <button
-                type="button"
-                className="collapse-btn"
-                title="Show sidebar"
-                aria-label="Show sidebar"
-                onClick={() => setSidebarOpen(true)}
-              >
-                <PanelLeftOpen size={18} />
-              </button>
-            </div>
-          ) : (
-            <>
+          <>
+            <div className="mobile-backdrop" onClick={() => setSidebarOpen(false)} />
+            <aside className="sidebar">
               <div className="sidebar-header">
                 <div className="brand-row">
                   <Sparkles size={16} color="#1d4ed8" />
@@ -223,11 +209,22 @@ export function App() {
                   ))
                 )}
               </div>
-            </>
-          )}
-        </aside>
+            </aside>
+          </>
+        )}
 
-        <main className={`main-card ${isLanding ? 'landing' : 'active-view'}`}>
+        <main className={`main-card ${isLanding ? 'landing' : 'active-view'} ${!sidebarOpen ? 'sidebar-closed' : ''}`}>
+          {!sidebarOpen && (
+            <button
+              type="button"
+              className="floating-open-btn"
+              title="Show sidebar"
+              aria-label="Show sidebar"
+              onClick={() => setSidebarOpen(true)}
+            >
+              <PanelLeftOpen size={18} />
+            </button>
+          )}
           <section className="search-stage">
             {isLanding && (
               <div className="hero-header">

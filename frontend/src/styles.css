@@ -288,6 +288,7 @@ body {
 
 /* Main Card Container */
 .main-card {
+  position: relative;
   flex: 1;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -297,6 +298,33 @@ body {
   flex-direction: column;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   transition: all 0.25s ease;
+}
+
+.floating-open-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.floating-open-btn:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+
+.main-card.active-view.sidebar-closed {
+  padding-left: 64px;
 }
 
 .main-card.landing {
@@ -660,12 +688,7 @@ body {
     z-index: 35;
   }
 
-  .sidebar.collapsed {
-    width: 44px;
-    padding: 14px 6px;
-  }
-
-  .sidebar:not(.collapsed) {
+  .sidebar {
     position: fixed;
     top: 54px;
     left: 10px;
@@ -679,6 +702,16 @@ body {
   .main-card {
     padding: 18px 14px;
     min-width: 0;
+  }
+
+  .main-card.active-view.sidebar-closed {
+    padding-left: 14px;
+    padding-top: 58px;
+  }
+
+  .floating-open-btn {
+    top: 12px;
+    left: 12px;
   }
 
   .hero-title {
