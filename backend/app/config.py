@@ -1,9 +1,11 @@
 from functools import lru_cache
+import json
 import os
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 def _normalize_database_url(url: str) -> str:
@@ -43,7 +45,28 @@ class Settings(BaseSettings):
     upload_dir: Path = Path("./uploads")
 
     # CORS
-    cors_origins: list[str] = ["http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173"]
+    cors_origins: Annotated[list[str], NoDecode] = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173",
+        "https://kumarsuman-ai-research.vercel.app",
+    ]
+    cors_origin_regex: str | None = r"https://[a-zA-Z0-9-]+\.vercel\.app"
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value: object) -> list[str]:
+        if isinstance(value, str):
+            raw = value.strip()
+            if not raw:
+                return []
+            if raw.startswith("["):
+                parsed = json.loads(raw)
+                return [str(item).strip().rstrip("/") for item in parsed if str(item).strip()]
+            return [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+        if isinstance(value, (list, tuple, set)):
+            return [str(item).strip().rstrip("/") for item in value if str(item).strip()]
+        return list(value)  # type: ignore[arg-type]
 
     model_config = SettingsConfigDict(
         env_file=".env",

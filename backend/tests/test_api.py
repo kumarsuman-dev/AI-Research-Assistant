@@ -84,3 +84,46 @@ def test_document_upload_endpoint(client: TestClient):
     )
     assert res.status_code == 201
     assert res.json()["filename"] == "brief.txt"
+
+
+def test_cors_headers_for_vercel_origin_and_preflight(client: TestClient):
+    vercel_origin = "https://kumarsuman-ai-research.vercel.app"
+
+    get_res = client.get("/api/v1/tasks", headers={"Origin": vercel_origin})
+    assert get_res.status_code == 200
+    assert get_res.headers.get("access-control-allow-origin") == vercel_origin
+
+    preflight_res = client.options(
+        "/api/v1/tasks",
+        headers={
+            "Origin": vercel_origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert preflight_res.status_code == 200
+    assert preflight_res.headers.get("access-control-allow-origin") == vercel_origin
+
+    preview_origin = "https://kumarsuman-ai-research-git-main.vercel.app"
+    preview_res = client.get("/api/v1/tasks", headers={"Origin": preview_origin})
+    assert preview_res.status_code == 200
+    assert preview_res.headers.get("access-control-allow-origin") == preview_origin
+
+    disallowed_res = client.get("/api/v1/tasks", headers={"Origin": "https://evil.example.com"})
+    assert disallowed_res.status_code == 200
+    assert disallowed_res.headers.get("access-control-allow-origin") is None
+
+
+def test_cors_origins_env_parsing(monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setenv("CORS_ORIGINS", "https://one.example.com/, https://two.example.com")
+    get_settings.cache_clear()
+    settings = get_settings()
+    assert settings.cors_origins == ["https://one.example.com", "https://two.example.com"]
+
+    monkeypatch.setenv("CORS_ORIGINS", '["https://three.example.com/"]')
+    get_settings.cache_clear()
+    settings = get_settings()
+    assert settings.cors_origins == ["https://three.example.com"]
+    get_settings.cache_clear()
