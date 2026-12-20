@@ -74,7 +74,7 @@ body {
 
 .workspace-wrap {
   padding: 16px;
-  min-height: calc(100vh - 44px);
+  min-height: calc(100vh - 86px);
   display: flex;
   gap: 16px;
 }
@@ -598,9 +598,54 @@ body {
   font-size: 0.79rem;
 }
 
+.footerbar {
+  min-height: 42px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.footer-note {
+  line-height: 1.4;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.footer-github-link:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+
 @media (max-width: 900px) {
   .workspace-wrap { flex-direction: column; padding: 10px; }
   .sidebar { width: 100%; }
+  .sidebar.collapsed { width: 100%; }
   .main-card { padding: 20px 16px; }
   .two-col-grid { grid-template-columns: 1fr; }
+  .footerbar { flex-direction: column; align-items: flex-start; }
 }

@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import {
   ArrowRight,
   FileUp,
+  Github,
   Loader2,
   PanelLeftClose,
   PanelLeftOpen,
@@ -521,6 +522,24 @@ export function App() {
           )}
         </main>
       </div>
+
+      <footer className="footerbar">
+        <div className="footer-note">
+          AI-generated research can make mistakes — verify critical facts &amp; calculations. Powered by LangGraph, FastAPI &amp; Gemini/OpenAI.
+        </div>
+        <div className="footer-links">
+          <span>© {new Date().getFullYear()} Suman Kumar</span>
+          <a
+            href="https://github.com/kumarsuman-dev/AI-Research-Assistant"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-github-link"
+          >
+            <Github size={14} />
+            <span>github.com/kumarsuman-dev</span>
+          </a>
+        </div>
+      </footer>
     </>
   );
 }
