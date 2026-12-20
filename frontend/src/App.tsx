@@ -111,98 +111,101 @@ export function App() {
           <Sparkles size={15} />
           <span>AI Research &amp; Task Assistant</span>
         </div>
-        <div className="topbar-actions">
-          {!sidebarOpen && (
-            <button
-              type="button"
-              className="topbar-toggle"
-              title="Show sidebar"
-              aria-label="Show sidebar"
-              onClick={() => setSidebarOpen(true)}
-            >
-              <PanelLeftOpen size={16} />
-            </button>
-          )}
-        </div>
+        <div className="topbar-actions" />
       </header>
 
       <div className="workspace-wrap">
-        {sidebarOpen && (
-          <aside className="sidebar">
-            <div className="sidebar-header">
-              <div className="brand-row">
-                <Sparkles size={16} color="#1d4ed8" />
-                <span>Research Assistant</span>
-                <span className="beta-badge">BETA</span>
-              </div>
+        <aside className={`sidebar ${sidebarOpen ? '' : 'collapsed'}`}>
+          {!sidebarOpen ? (
+            <div className="sidebar-collapsed-top">
               <button
                 type="button"
                 className="collapse-btn"
-                title="Hide sidebar"
-                onClick={() => setSidebarOpen(false)}
+                title="Show sidebar"
+                aria-label="Show sidebar"
+                onClick={() => setSidebarOpen(true)}
               >
-                <PanelLeftClose size={17} />
+                <PanelLeftOpen size={18} />
               </button>
             </div>
-
-            <button type="button" className="new-topic-btn" onClick={resetToLanding}>
-              <Plus size={14} /> Start a new topic
-            </button>
-
-            {selectedTask && (
-              <>
+          ) : (
+            <>
+              <div className="sidebar-header">
+                <div className="brand-row">
+                  <Sparkles size={16} color="#1d4ed8" />
+                  <span>Research Assistant</span>
+                  <span className="beta-badge">BETA</span>
+                </div>
                 <button
                   type="button"
-                  className="plan-pill-btn"
-                  onClick={() => setActiveSection('overview')}
+                  className="collapse-btn"
+                  title="Hide sidebar"
+                  aria-label="Hide sidebar"
+                  onClick={() => setSidebarOpen(false)}
                 >
-                  Research Plan
+                  <PanelLeftClose size={17} />
                 </button>
+              </div>
 
-                <nav className="nav-steps" aria-label="Research sections">
-                  {navItems.map((item) => (
-                    <button
-                      key={item.key}
-                      type="button"
-                      className={`nav-step-btn ${activeSection === item.key ? 'active' : ''}`}
-                      onClick={() => setActiveSection(item.key)}
-                    >
-                      <span className="step-dot" />
-                      <span>{item.label}</span>
-                    </button>
-                  ))}
-                </nav>
-              </>
-            )}
+              <button type="button" className="new-topic-btn" onClick={resetToLanding}>
+                <Plus size={14} /> Start a new topic
+              </button>
 
-            <div className="sidebar-divider" />
-
-            <span className="history-header">Recent Tasks ({tasks.length})</span>
-            <div className="task-list">
-              {tasks.length === 0 ? (
-                <div style={{ fontSize: '0.8rem', color: 'var(--muted-light)' }}>
-                  No saved research tasks yet.
-                </div>
-              ) : (
-                tasks.map((task) => (
+              {selectedTask && (
+                <>
                   <button
-                    key={task.task_id}
                     type="button"
-                    className={`task-item ${selectedTask?.task_id === task.task_id ? 'active' : ''}`}
-                    onClick={() => {
-                      setSelectedTask(task);
-                      setQuery(task.query);
-                      setActiveSection('analysis');
-                    }}
+                    className="plan-pill-btn"
+                    onClick={() => setActiveSection('overview')}
                   >
-                    <div className="task-item-title">{task.query}</div>
-                    <span className={`badge ${task.status}`}>{task.status.replace('_', ' ')}</span>
+                    Research Plan
                   </button>
-                ))
+
+                  <nav className="nav-steps" aria-label="Research sections">
+                    {navItems.map((item) => (
+                      <button
+                        key={item.key}
+                        type="button"
+                        className={`nav-step-btn ${activeSection === item.key ? 'active' : ''}`}
+                        onClick={() => setActiveSection(item.key)}
+                      >
+                        <span className="step-dot" />
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+                  </nav>
+                </>
               )}
-            </div>
-          </aside>
-        )}
+
+              <div className="sidebar-divider" />
+
+              <span className="history-header">Recent Tasks ({tasks.length})</span>
+              <div className="task-list">
+                {tasks.length === 0 ? (
+                  <div style={{ fontSize: '0.8rem', color: 'var(--muted-light)' }}>
+                    No saved research tasks yet.
+                  </div>
+                ) : (
+                  tasks.map((task) => (
+                    <button
+                      key={task.task_id}
+                      type="button"
+                      className={`task-item ${selectedTask?.task_id === task.task_id ? 'active' : ''}`}
+                      onClick={() => {
+                        setSelectedTask(task);
+                        setQuery(task.query);
+                        setActiveSection('analysis');
+                      }}
+                    >
+                      <div className="task-item-title">{task.query}</div>
+                      <span className={`badge ${task.status}`}>{task.status.replace('_', ' ')}</span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </>
+          )}
+        </aside>
 
         <main className={`main-card ${isLanding ? 'landing' : 'active-view'}`}>
           <section className="search-stage">
