@@ -640,11 +640,55 @@ body {
   border-color: rgba(255, 255, 255, 0.45);
 }
 
+.mobile-backdrop {
+  display: none;
+}
+
 @media (max-width: 900px) {
-  .workspace-wrap { flex-direction: column; padding: 10px; }
-  .sidebar { width: 100%; }
-  .sidebar.collapsed { width: 100%; }
-  .main-card { padding: 20px 16px; }
+  .workspace-wrap {
+    position: relative;
+    flex-direction: row;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 35;
+  }
+
+  .sidebar.collapsed {
+    width: 44px;
+    padding: 14px 6px;
+  }
+
+  .sidebar:not(.collapsed) {
+    position: fixed;
+    top: 54px;
+    left: 10px;
+    bottom: 10px;
+    width: min(290px, 82vw);
+    z-index: 40;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.24);
+    overflow-y: auto;
+  }
+
+  .main-card {
+    padding: 18px 14px;
+    min-width: 0;
+  }
+
+  .hero-title {
+    font-size: 1.38rem;
+  }
+
+  .pill-input-wrap {
+    padding: 5px 6px 5px 14px;
+  }
+
   .two-col-grid { grid-template-columns: 1fr; }
   .footerbar { flex-direction: column; align-items: flex-start; }
 }

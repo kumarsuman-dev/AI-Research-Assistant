@@ -23,7 +23,9 @@ export function App() {
   const [attachedDoc, setAttachedDoc] = useState<string | null>(null);
   const [feedback, setFeedback] = useState('');
   const [activeSection, setActiveSection] = useState<NavSection>('analysis');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 900 : true
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,12 +39,19 @@ export function App() {
       });
   }, []);
 
+  function closeSidebarOnMobile() {
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setSidebarOpen(false);
+    }
+  }
+
   function resetToLanding() {
     setSelectedTask(null);
     setQuery('');
     setAttachedDoc(null);
     setError(null);
     setActiveSection('analysis');
+    closeSidebarOnMobile();
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -116,6 +125,9 @@ export function App() {
       </header>
 
       <div className="workspace-wrap">
+        {sidebarOpen && (
+          <div className="mobile-backdrop" onClick={() => setSidebarOpen(false)} />
+        )}
         <aside className={`sidebar ${sidebarOpen ? '' : 'collapsed'}`}>
           {!sidebarOpen ? (
             <div className="sidebar-collapsed-top">
@@ -157,7 +169,10 @@ export function App() {
                   <button
                     type="button"
                     className="plan-pill-btn"
-                    onClick={() => setActiveSection('overview')}
+                    onClick={() => {
+                      setActiveSection('overview');
+                      closeSidebarOnMobile();
+                    }}
                   >
                     Research Plan
                   </button>
@@ -168,7 +183,10 @@ export function App() {
                         key={item.key}
                         type="button"
                         className={`nav-step-btn ${activeSection === item.key ? 'active' : ''}`}
-                        onClick={() => setActiveSection(item.key)}
+                        onClick={() => {
+                          setActiveSection(item.key);
+                          closeSidebarOnMobile();
+                        }}
                       >
                         <span className="step-dot" />
                         <span>{item.label}</span>
@@ -196,6 +214,7 @@ export function App() {
                         setSelectedTask(task);
                         setQuery(task.query);
                         setActiveSection('analysis');
+                        closeSidebarOnMobile();
                       }}
                     >
                       <div className="task-item-title">{task.query}</div>
