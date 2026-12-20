@@ -61,12 +61,15 @@ body {
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 0.78rem;
+  padding: 5px 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+}
+
+.topbar-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .workspace-wrap {
